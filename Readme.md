@@ -11,12 +11,12 @@ It is very inspired by an Android application called <a href="https://play.googl
   <img src="Screenshots/Welcome.png" width="252" height="320" >
   <img src="Screenshots/HiraToRmj.png" width="252" height="320" >
   <img src="Screenshots/RmjToKat.png" width="252" height="320" >
-  <img src="Screenshots/VocToRmj3.png" width="252" height="320" >
   <img src="Screenshots/VocToRmj4.png" width="252" height="320" >
   <img src="Screenshots/RmjToVoc1.png" width="252" height="320" >
   <img src="Screenshots/EditHiraganaSet1.png" width="252" height="320" >
   <img src="Screenshots/VocabExplorer3.png" width="252" height="320" >
   <img src="Screenshots/VocabDisplay6.png" width="252" height="320" >
+  <img src="Screenshots/NotesDisplay1.png" width="252" height="320" >
   <img src="Screenshots/SettingsApplication.png" width="252" height="320" >
   <img src="Screenshots/SettingsFonts.png" width="252" height="320" >
   <img src="Screenshots/SettingsScreen.png" width="252" height="320" >
@@ -41,8 +41,8 @@ Here's what available currently :
 - Sleep support (sleep cover supported) 
 
 Tested and working on : 
-- Libra Colour (please use <a href="https://github.com/Aryetis/Obenkyobo/releases/tag/v0.4.0">v0.4.0 pre-release</a> for now)
-- Clara Colour (please use <a href="https://github.com/Aryetis/Obenkyobo/releases/tag/v0.4.0">v0.4.0 pre-release</a> for now)
+- Libra Colour
+- Clara Colour
 - Libra h2o
 - Forma
 - Mini (might have minor UI scaling issues)
@@ -116,7 +116,7 @@ Obenkyobo supports the standard markdown syntax for .md files with some addition
         - ${NH} or ${NotesHome} variables hold your Notes home folder (can be set by holding the home button when exploring Notes files). eg : `<a href="${NH}/ExampleNote.txt"> NH Example </a>`
         - ${VH} or ${VocabHome} variables in the same fashion can be used in place of your Vocabulary home folder.  
 
-You can refer to the included `ExampleNote.md` or use an online editor such as <a href=¨https://markdownonline.org/"> markdownonline.org </a> if you're not familiar with it (although it will not work with the extra color tags introduced by Obenkyobo).
+You can refer to the included `ExampleNote.md` or use an online editor such as `<a href=¨https://markdownonline.org/"> markdownonline.org </a>` if you're not familiar with it (although it will not work with the extra color tags introduced by Obenkyobo).
 
 ## Issues ? 
 
