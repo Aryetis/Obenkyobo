@@ -94,6 +94,27 @@ void VocabularyDisplayPage::CleanGrid()
         }
 }
 
+void VocabularyDisplayPage::showEvent(QShowEvent *ev)
+{
+    QWidget::showEvent(ev);
+
+    QMetaObject::invokeMethod(this, "OnAfterShown", Qt::QueuedConnection);
+}
+
+void VocabularyDisplayPage::OnAfterShown()
+{
+    // Display VocabPage Tutorial Popup
+    // Putting it there cause the first time can come from either the VocabExplorer or a link from a .md Note
+    if ( GetMy::Instance().AppSettingsPageInst().GetSettingsSerializer()->value("AppSettings/firstTimeVocabDisplayPage", true).toBool() )
+    {
+        GetMy::Instance().ToolsInst().DisplayPopup("You can click the top row buttons to hide/show each associated column.\n"
+                                                   "Each cell is also independently clickable.\n"
+                                                   "Combine those with the \"Randomize\" button to memorize faster.\n"
+                                                   "\"Reset LS\" will the reset the whole Sheet's Learning Score (LS)");
+        GetMy::Instance().AppSettingsPageInst().GetSettingsSerializer()->setValue("AppSettings/firstTimeVocabDisplayPage", false);
+    }
+}
+
 void VocabularyDisplayPage::PopulateGrid(bool random /*= false*/, int turnPage /*= 0*/)
 {
     // Checking if we have actual stuff to do

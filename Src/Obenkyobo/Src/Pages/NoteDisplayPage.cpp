@@ -6,6 +6,7 @@
 #include "Src/Tools.h"
 #include "Src/Pages/FntSettingsPage.h"
 #include "Src/Pages/AppSettingsPage.h"
+#include "Src/Pages/VocabularyDisplayPage.h"
 #include <QScrollBar>
 #include <ui_NoteDisplayPage.h>
 
@@ -216,21 +217,41 @@ void NoteDisplayPage::on_TextBrowser_anchorClicked(const QUrl &arg1)
     // Local shortcut
     if (link.startsWith("./"))
         link.replace(0, 2, curFileInfo.absolutePath()+'/');
-    else // NotesHome shortcut, Replace ${NotesHome} or ${NH}
+    else
     {
-        static QRegularExpression regex(R"(\$\{(NotesHome|NH)\})");
-        QString noteHomePath = GetMy::Instance().AppSettingsPageInst().GetNoteExplorerHomePath();
-        if (noteHomePath.endsWith('/')) // which should be the case unless the user modified the config file manually
-            noteHomePath.chop(1);
-        link.replace(regex, noteHomePath);
+        // Replace ${NotesHome}, ${NH}, ${VocabHome} or ${VH}
+        static const QRegularExpression regex(R"(\$\{(NotesHome|NH|VocabHome|VH)\})");
+        QRegularExpressionMatch m = regex.match(link);
+
+        if (m.hasMatch())
+        {
+            QString token = m.captured(1);
+            QString const replacement = [&token]()
+            {
+                if (token == "NotesHome" || token == "NH")
+                    return GetMy::Instance().AppSettingsPageInst().GetNoteExplorerHomePath();
+                else
+                    return GetMy::Instance().AppSettingsPageInst().GetVocabExplorerHomePath();
+            }();
+            link.replace(m.capturedStart(), m.capturedLength(), replacement);
+        }
     }
 
     // Sanity Checks and refresh
     QFileInfo fileInfo {link};
-    if (fileInfo.isFile() && ( fileInfo.suffix().compare("txt", Qt::CaseInsensitive) == 0 || fileInfo.suffix().compare("md", Qt::CaseInsensitive) == 0 ))
+    if (fileInfo.isFile() )
     {
-        NoteFileEntryWidget nfew {fileInfo, this};
-        Populate(&nfew);
+        if (fileInfo.suffix().compare("txt", Qt::CaseInsensitive) == 0 || fileInfo.suffix().compare("md", Qt::CaseInsensitive) == 0)
+        {
+            NoteFileEntryWidget nfew {fileInfo, this};
+            Populate(&nfew);
+        }
+        else if (fileInfo.suffix().compare("oben", Qt::CaseInsensitive) == 0)
+        {
+            VocabFileEntryWidget vfew{fileInfo};
+            GetMy::Instance().VocabularyDisplayPageInst().InitializeGrid(&vfew);
+            GetMy::Instance().MainWindowInst().SwitchStackedWidgetIndex(8);
+        }
     }
     else
         GetMy::Instance().ToolsInst().DisplayPopup("Incorrect link to "+link);

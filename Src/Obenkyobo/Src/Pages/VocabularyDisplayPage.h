@@ -24,7 +24,11 @@ public:
     void InitializeGrid(VocabFileEntryWidget* vocab);
     void CleanGrid();
 
+protected:
+    void showEvent(QShowEvent *ev) override;
+
 private slots:
+    void OnAfterShown();
     void on_randomizeButton_clicked();
     void on_nextPageButton_clicked();
     void on_previousPageButton_clicked();

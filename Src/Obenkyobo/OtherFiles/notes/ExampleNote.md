@@ -20,6 +20,12 @@
 
 ------------------
 
+<a href="/mnt/onboard/.adds/Obenkyobo/vocab/Colors.oben"> Oben Hard Link to Colors.oben </a>
+
+<a href="${VH}/Colors.oben"> Oben VH Link to Colors.oben </a>
+
+------------------
+
 <green>
 multiline
 without
