@@ -34,6 +34,7 @@ https://user-images.githubusercontent.com/4246001/197065422-db6f3642-189e-4b5f-9
 Here's what available currently :
 - Hiragana/Katakana/Vocabulary <-> Romanji customizable MCQ
 - Vocabulary sheet system (create your owns sheets, read them, randomize them, hide columns/items, etc)
+- Notes reader supporting .txt and .md with standard formating, extra color tags and links to other sheets and notes
 - Learning Score (LS) System (Weighted random) for each Hiragana/Katakana to keep MCQ more entertaining
 - Quality of Life features such as; multiple fonts, font settings, screen options (Luminosity/Tint) support, physical buttons support, fully customizable MCQ, etc
 - Wifi support
@@ -82,7 +83,7 @@ And voilà ! You should now have a NickelMenu entry at the bottom right corner o
 
 ## How to create my vocabulary sheets ?
 
-Each ****.oben file  in `.adds/Obenkyobo/vocab` is a Vocabulary sheet. Depending of your operating system, you might have to <a href="https://www.google.com/search?client=firefox-b-d&q=enable+hidden+files+">enable "hidden files"</a> to see those directories. I encourage you to write your owns, searching for new words and writing sheets is also part of the learning process.
+Each ****.oben file  in `.adds/Obenkyobo/vocab` (or elsewhere) is a Vocabulary sheet. Depending of your operating system, you might have to <a href="https://www.google.com/search?client=firefox-b-d&q=enable+hidden+files+">enable "hidden files"</a> to see those directories. I encourage you to write your owns, searching for new words and writing sheets is also part of the learning process.
 To make your own sheet, create a file and follow the same template as the default ones.
 
 Each line should follow this format : `[fontType=hiragana][jp=いぬ][kanji=犬][trad=dog][learningScore=5]`
@@ -98,6 +99,24 @@ LearningScore (LS)'s value ranges from 0 to 5, please note that the value actual
 Feel free to share your own Vocabulary Sheets in [Obenkyobo's mobileread thread](https://www.mobileread.com/forums/showthread.php?p=4162746)
 
 If your file is misinterpreted in Obenkyobo, please make sure your text editor (notepad++, sublimeText, etc) is saving the file in UTF-8 format.
+
+## How to create my notes ?
+
+By default a notes folder is available at `.adds/Obenkyobo/vocab` to hold your .txt and .md notes.
+
+Obenkyobo supports the standard markdown syntax for .md files with some additional features : 
+  - Colors ! you can add color to some text (or shades of grey depending of your device) to some texts by wrapping around some color tags such as :
+    - `<red> this should be red on your kobo ! </>`
+    - `<blue> and this blue ! </blue>`
+    - available colors should be the same as in the <a href="https://www.w3schools.com/tags/ref_colornames.asp"> w3c standard </a>
+  - Links referring to your notes and vocabulary sheets can be created the same way as in html. The pattern should be `<a href="FILE_ADDRESS"> name of the link </a>`. Those links can be 
+    - hard link, using the full path of the file (not the same as the one you see when mounting your kobo to your computer). `eg : <a href="/mnt/onboard/.adds/Obenkyobo/notes/ExampleNote.txt"> Hard Link Example </a>`
+    - relative one, eg : `<a href="./ExampleNote.txt"> Relative Path Example </a>` will target the file named ExampleNote.txt next to the one you are reading.
+    - Some variables can be used to make your life easier
+        - ${NH} or ${NotesHome} variables hold your Notes home folder (can be set by holding the home button when exploring Notes files). eg : `<a href="${NH}/ExampleNote.txt"> NH Example </a>`
+        - ${VH} or ${VocabHome} variables in the same fashion can be used in place of your Vocabulary home folder.  
+
+You can refer to the included `ExampleNote.md` or use an online editor such as <a href=¨https://markdownonline.org/"> markdownonline.org </a> if you're not familiar with it (although it will not work with the extra color tags introduced by Obenkyobo).
 
 ## Issues ? 
 
